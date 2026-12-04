@@ -27,3 +27,8 @@ xcuserdata
 ## Obj-C/Swift specific
 *.hmap
 *.ipa
+## Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+.DS_Store
