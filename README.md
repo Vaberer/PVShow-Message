@@ -4,7 +4,7 @@
 ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
 ![Platforms](https://img.shields.io/badge/platforms-iOS%2015%2B-blue.svg)
 ![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-2.0.0-brightgreen.svg)
+![CocoaPods](https://img.shields.io/badge/CocoaPods-git%20tag%202.0.0-brightgreen.svg)
 
 Short messages over your app for SwiftUI and UIKit. Messages wait in a queue and come one after another,
 and a tap tells you which message it was. Swift 6 with strict concurrency.
@@ -61,14 +61,14 @@ targets: [
 
 ### CocoaPods
 
+The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/),
+so the trunk ends at 1.3.0. Get 2.x straight from the Git tag:
+
 ```ruby
-pod 'PVShow-Message', '~> 2.0'
+pod 'PVShow-Message', :git => 'https://github.com/Vaberer/PVShow-Message.git', :tag => '2.0.0'
 ```
 
-The CocoaPods trunk announced that it will
-[stop accepting new versions](https://blog.cocoapods.org/CocoaPods-Specs-Repo/). Until it does, new versions are
-published there too. After that, use Swift Package Manager, or point CocoaPods to the repository:
-`pod 'PVShow-Message', :git => 'https://github.com/Vaberer/PVShow-Message.git', :tag => '2.0.0'`.
+Swift Package Manager is the recommended way to get updates.
 
 With both, the import is the same as in 1.x:
 
