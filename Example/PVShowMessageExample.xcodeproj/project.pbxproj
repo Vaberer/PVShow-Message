@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		14249CC8223F811234AF98D4 /* PVShow_Message in Frameworks */ = {isa = PBXBuildFile; productRef = 2B57C437881466580012D9EE /* PVShow_Message */; };
 		513432705919C38A95BFBAFB /* UIKitExamplesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D49159FE1477EC4A0E57EAB /* UIKitExamplesView.swift */; };
+		6EA0FB6DAA6975AABBA97CE2 /* ReadmeImages.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF7C3EA9490AFC91BDDDE751 /* ReadmeImages.swift */; };
 		B0C2E2CA303611215DA9B5AA /* SwiftUIExamplesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8D5A347C5A4E05744E4FBC /* SwiftUIExamplesView.swift */; };
 		B7455D95B5010792FC281381 /* PVShowMessageExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F1A3B6DE800586099BCA2E /* PVShowMessageExampleApp.swift */; };
 /* End PBXBuildFile section */
@@ -18,6 +19,7 @@
 		3F8D5A347C5A4E05744E4FBC /* SwiftUIExamplesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftUIExamplesView.swift; sourceTree = "<group>"; };
 		4D49159FE1477EC4A0E57EAB /* UIKitExamplesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIKitExamplesView.swift; sourceTree = "<group>"; };
 		68E03510C271D52C60A56D18 /* PVShow-Message */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "PVShow-Message"; path = ..; sourceTree = SOURCE_ROOT; };
+		CF7C3EA9490AFC91BDDDE751 /* ReadmeImages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadmeImages.swift; sourceTree = "<group>"; };
 		DB927C10F6B0FE4D9D66CCB0 /* PVShowMessageExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PVShowMessageExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -41,6 +43,14 @@
 			name = Packages;
 			sourceTree = "<group>";
 		};
+		3B2C4AF35F681390C92B2AB2 /* tools */ = {
+			isa = PBXGroup;
+			children = (
+				E6EB5BC5065F073821E0B109 /* ReadmeImages */,
+			);
+			path = tools;
+			sourceTree = "<group>";
+		};
 		4A2C32D045C183D40A5FA5F6 /* PVShowMessageExample */ = {
 			isa = PBXGroup;
 			children = (
@@ -59,13 +69,31 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		E0C0DACCE50F5319E23EA003 /* PVShow-Message */ = {
+			isa = PBXGroup;
+			children = (
+				3B2C4AF35F681390C92B2AB2 /* tools */,
+			);
+			name = "PVShow-Message";
+			path = ..;
+			sourceTree = "<group>";
+		};
 		E2E0F356B9532B2F8BA89CBF = {
 			isa = PBXGroup;
 			children = (
 				03667B64E4D6A2A89C928FF6 /* Packages */,
+				E0C0DACCE50F5319E23EA003 /* PVShow-Message */,
 				4A2C32D045C183D40A5FA5F6 /* PVShowMessageExample */,
 				B99A665F45A4169F9909B277 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		E6EB5BC5065F073821E0B109 /* ReadmeImages */ = {
+			isa = PBXGroup;
+			children = (
+				CF7C3EA9490AFC91BDDDE751 /* ReadmeImages.swift */,
+			);
+			path = ReadmeImages;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -132,6 +160,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				B7455D95B5010792FC281381 /* PVShowMessageExampleApp.swift in Sources */,
+				6EA0FB6DAA6975AABBA97CE2 /* ReadmeImages.swift in Sources */,
 				B0C2E2CA303611215DA9B5AA /* SwiftUIExamplesView.swift in Sources */,
 				513432705919C38A95BFBAFB /* UIKitExamplesView.swift in Sources */,
 			);

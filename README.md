@@ -1,52 +1,66 @@
-# PVShow Message
-
-[![CI](https://github.com/Vaberer/PVShow-Message/actions/workflows/ci.yml/badge.svg)](https://github.com/Vaberer/PVShow-Message/actions/workflows/ci.yml)
-![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg)
-![Platforms](https://img.shields.io/badge/platforms-iOS%2015%2B-blue.svg)
-![SPM](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-git%20tag%202.0.0-brightgreen.svg)
-
-Short messages over your app for SwiftUI and UIKit. Messages wait in a queue and come one after another,
-and a tap tells you which message it was. Swift 6 with strict concurrency.
-
-```swift
-@Environment(\.showMessage) private var showMessage
-
-Button("Refresh") {
-    showMessage("All data has been updated")
-}
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/banner-dark.png">
+  <img alt="PVShow Message: queued messages with a tap event for SwiftUI and UIKit" src="resources/banner-light.png" width="100%">
+</picture>
 
 <p align="center">
-  <img width="300" src="resources/pvshow_message.gif" alt="Three messages shown one after another"/>
+  <a href="https://github.com/Vaberer/PVShow-Message/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Vaberer/PVShow-Message/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white">
+  <img alt="Platforms" src="https://img.shields.io/badge/iOS-15%2B-blue">
+  <img alt="Swift Package Manager" src="https://img.shields.io/badge/SPM-compatible-brightgreen">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-lightgrey"></a>
 </p>
 
-## What's new in 2.0
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#swiftui">SwiftUI</a> ·
+  <a href="#uikit">UIKit</a> ·
+  <a href="#style">Style</a> ·
+  <a href="#example-app">Example app</a> ·
+  <a href="#migrating-from-1x">Migrating from 1.x</a>
+</p>
 
-- **SwiftUI**: `@Environment(\.showMessage)` and the `.showsMessages()` modifier.
-- **Swift 6**, strict concurrency, `@MainActor` API, iOS 15+.
-- **Swift Package Manager**, and still CocoaPods.
-- **Works in scene-based and SwiftUI apps.** 1.x looked for `UIApplication.shared.delegate.window` and showed
-  nothing when the app had no such window.
-- **Safe area**: the message stays below the notch or Dynamic Island and above the home indicator.
-- **Accessibility**: VoiceOver reads each message, the font follows Dynamic Type, Reduce Motion fades instead of
-  bouncing.
-- **`PVMessageStyle`**: one value for the look, for UIKit and SwiftUI. The 1.x `cBackgroundColor`, … still compile.
-- **Weak delegate** and a closure, `onTap`.
-- **Tests** with Swift Testing, CI on macOS and the iOS Simulator, and an example app.
+Short messages over your app for SwiftUI and UIKit. Messages wait in a queue and come one after another,
+and a tap tells you which message it was. One call to show a message, no view to add for UIKit.
 
-## Requirements
+```swift
+import PVShow_Message
 
-- Xcode 16 or newer (Swift 6). Tested with Xcode 27.2.
-- iOS 15.
+@Environment(\.showMessage) private var showMessage
+
+showMessage("All data has been updated")
+showMessage("Order 42 is on its way", identifier: "order-42")
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="resources/showcase-dark.png">
+  <img alt="SwiftUI and UIKit code next to the messages it shows" src="resources/showcase-light.png" width="100%">
+</picture>
+
+## Features
+
+- **Queue**: a new message waits until the one on screen is gone. Waiting messages can be removed.
+- **Tap event**: every message can carry an identifier that comes back when it is tapped.
+- **SwiftUI**: `@Environment(\.showMessage)` and `.showsMessages()` for messages over a single view.
+- **UIKit**: `PVShowMessage.instance.showMessage(text:)` over the key window, with a delegate or a closure.
+- **Accessible**: VoiceOver reads each message, the font follows Dynamic Type, Reduce Motion fades.
+- **Swift 6** with strict concurrency, safe area aware, no dependencies.
+
+<p align="center">
+  <img width="300" src="resources/pvshow_message.gif" alt="Three messages shown one after another in the example app"/>
+</p>
 
 ## Installation
 
 ### Swift Package Manager
 
-In Xcode: **File › Add Package Dependencies…** and enter `https://github.com/Vaberer/PVShow-Message`.
+In Xcode choose **File › Add Package Dependencies…** and enter:
 
-Or in `Package.swift`:
+```
+https://github.com/Vaberer/PVShow-Message
+```
+
+Or add it to `Package.swift`:
 
 ```swift
 dependencies: [
@@ -59,22 +73,24 @@ targets: [
 ]
 ```
 
+| Requirement | Version |
+|---|---|
+| Xcode | 16 or newer (Swift 6), tested with 27.2 |
+| iOS / iPadOS | 15+ |
+
 ### CocoaPods
 
-The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/),
-so the trunk ends at 1.3.0. Get 2.x straight from the Git tag:
+> [!NOTE]
+> The CocoaPods trunk became [read-only on December 2, 2026](https://blog.cocoapods.org/CocoaPods-Specs-Repo/)
+> and ends at 1.3.0. Install 2.x from the Git tag, or switch to Swift Package Manager.
 
 ```ruby
-pod 'PVShow-Message', :git => 'https://github.com/Vaberer/PVShow-Message.git', :tag => '2.0.0'
+pod 'PVShow-Message',
+    :git => 'https://github.com/Vaberer/PVShow-Message.git',
+    :tag => '2.0.0'
 ```
 
-Swift Package Manager is the recommended way to get updates.
-
-With both, the import is the same as in 1.x:
-
-```swift
-import PVShow_Message
-```
+With both, the module is `PVShow_Message`, the same as in 1.x.
 
 ## SwiftUI
 
@@ -92,9 +108,8 @@ struct ContentView: View {
 }
 ```
 
-Without anything else, the message is shown over the window by `PVShowMessage.instance` (see UIKit below).
-To show the messages over a view, with their own style and tap handler, add `.showsMessages()` to that view.
-All views inside it share one queue:
+Without anything else, the message is shown over the window by `PVShowMessage.instance`.
+Add `.showsMessages()` to show the messages over one view, with its own queue, style and tap handler:
 
 ```swift
 ContentView()
@@ -103,16 +118,62 @@ ContentView()
     }
 ```
 
-A message can carry an identifier, which comes back when it is tapped. Messages that wait can be removed:
-
 ```swift
 showMessage("Order 42 is on its way", identifier: "order-42")
-showMessage.removeAllMessages()   // the message on screen finishes
+showMessage.removeAllMessages()   // the waiting ones; the message on screen finishes
 ```
 
-### Style
+## UIKit
+
+The 1.x API is still here. `PVShowMessage.instance` shows messages over the key window, also in scene-based
+and SwiftUI apps:
 
 ```swift
+PVShowMessage.instance.showMessage(text: "All data has been updated\nYou have fresh data")
+PVShowMessage.instance.showMessage(text: "My Text", identifier: "identifier")
+PVShowMessage.instance.removeAllMessages()
+```
+
+<details>
+<summary><b>Tap on a message</b>: delegate or closure</summary>
+
+```swift
+final class ViewController: UIViewController, PVShowMessageDelegate {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        PVShowMessage.instance.delegate = self   // weak
+    }
+
+    func didTapToMessage(_ identifier: String?) {
+        print("Tapped to a message with identifier: \(identifier ?? "nil")")
+    }
+}
+```
+
+```swift
+PVShowMessage.instance.onTap = { identifier in
+    print("Tapped message \(identifier ?? "")")
+}
+```
+</details>
+
+<details>
+<summary><b>More</b>: another window, a separate queue, state</summary>
+
+```swift
+PVShowMessage.instance.window = myWindow           // nil: the key window of the active scene
+let toasts = PVShowMessage()                       // a separate queue with its own style
+PVShowMessage.instance.isShowingMessage
+PVShowMessage.instance.pendingMessages
+```
+</details>
+
+## Style
+
+One `PVMessageStyle` for UIKit and SwiftUI:
+
+```swift
+// SwiftUI
 ContentView()
     .showsMessages(style: PVMessageStyle(
         backgroundColor: .systemIndigo,
@@ -120,7 +181,14 @@ ContentView()
         cornerRadius: 16,
         position: .bottom
     ))
+
+// UIKit
+PVShowMessage.instance.style.backgroundColor = .systemRed
+PVShowMessage.instance.style.displayDuration = 3
 ```
+
+<details>
+<summary><b>All properties</b> and their defaults</summary>
 
 | Property | Default | |
 |---|---|---|
@@ -137,107 +205,58 @@ ContentView()
 | `displayDuration` | 0.5 s | staying after it came in |
 
 `PVMessageBubble(message:style:)` is the message view itself, if you want to show it your own way.
-
-## UIKit
-
-The 1.x API is still here. `PVShowMessage.instance` shows messages over the key window:
-
-```swift
-PVShowMessage.instance.showMessage(text: "All data has been updated\nYou have fresh data")
-```
-
-### Tap on a message
-
-Attach an identifier to the message and it comes back to the delegate:
-
-```swift
-PVShowMessage.instance.showMessage(text: "My Text", identifier: "identifier")
-```
-
-```swift
-final class ViewController: UIViewController, PVShowMessageDelegate {
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        PVShowMessage.instance.delegate = self   // weak
-    }
-
-    func didTapToMessage(_ identifier: String?) {
-        print("Tapped to a message with identifier: \(identifier ?? "nil")")
-    }
-}
-```
-
-Or with a closure:
-
-```swift
-PVShowMessage.instance.onTap = { identifier in
-    print("Tapped message \(identifier ?? "")")
-}
-```
-
-### Style
-
-```swift
-PVShowMessage.instance.style.backgroundColor = .systemRed
-
-var style = PVMessageStyle()
-style.font = .systemFont(ofSize: 20)
-style.position = .bottom
-style.displayDuration = 3
-PVShowMessage.instance.style = style
-```
-
-### Removing messages from the queue
-
-The messages that wait are removed, the message on screen finishes:
-
-```swift
-PVShowMessage.instance.removeAllMessages()
-```
-
-`PVShowMessage.instance.window` picks another window, and `PVShowMessage()` creates a separate queue.
+</details>
 
 ## Example app
 
-[`Example/`](Example) is a SwiftUI app with a SwiftUI tab and a UIKit tab, and a choice of styles.
-Open `Example/PVShowMessageExample.xcodeproj` and run it. The project is generated with
-[XcodeGen](https://github.com/yonaskolb/XcodeGen) from `Example/project.yml`.
+[`Example/`](Example) is a SwiftUI app with a SwiftUI tab, a UIKit tab and a choice of styles.
+Open `Example/PVShowMessageExample.xcodeproj` and run it.
 
 ## Migrating from 1.x
 
-Your 1.x code keeps compiling. `showMessage(text:identifier:)`, `removeAllMessages()`, the delegate and the
-`c…` properties are still there; the properties are deprecated and point to `PVMessageStyle`.
+> [!TIP]
+> 1.x code keeps compiling. Each deprecation warning names the replacement.
+
+<details>
+<summary><b>The most common changes</b></summary>
 
 | 1.x | 2.0 |
 |---|---|
 | `PVShowMessage.cBackgroundColor = .black` | `PVShowMessage.instance.style.backgroundColor = .black` |
 | `cTextColor`, `cFont`, `cCornerRadius` | `style.textColor`, `style.font`, `style.cornerRadius` |
 | `cBorderWidth`, `cBorderColor` | `style.borderWidth`, `style.borderColor` |
-| `cPositionFromEdge` | `style.distanceFromEdge` |
+| `cPositionFromEdge` | `style.distanceFromEdge`, now from the safe area |
 | `cInitialPosition`, `PVShowMessage.InitialPosition` | `style.position`, `PVMessagePosition` |
 | `cExtraShowTimeForMessage` | `style.displayDuration` |
 | `cAnimationDuration` | `style.animationDuration` |
+| `pod 'PVShow-Message', '~> 1.3'` | Swift Package Manager, or CocoaPods from the Git tag |
 
 Changes that can need a small fix:
 
 - **iOS 15 and Swift 6** (Xcode 16) are the minimum.
-- **Main actor.** `PVShowMessage` and `PVShowMessageDelegate` are `@MainActor`. Call them from the main thread,
-  or with `await MainActor.run { … }` from background code.
-- **The delegate is weak**, and `PVShowMessageDelegate` is a class protocol. Keep a strong reference to the
-  delegate elsewhere, as you do with a view controller.
+- **Main actor**: `PVShowMessage` and `PVShowMessageDelegate` are `@MainActor`. From background code call
+  them with `await MainActor.run { … }`.
+- **Weak delegate**: `PVShowMessageDelegate` is a class protocol. Keep a strong reference elsewhere, as you do
+  with a view controller.
 - **`PVShowMessage` is a `final` Swift class**, no longer an `NSObject` subclass visible from Objective-C.
-- **Position**: `distanceFromEdge` is measured from the safe area, not from the edge of the window. If you used a
-  large `cPositionFromEdge` to get below the status bar, make it smaller.
-- **Default font** is the body text style with Dynamic Type (17 pt at the default size, like 1.x).
-- Remove `.swift-version` from your setup if you copied the file by hand. Copy the whole `Sources/PVShow_Message`
-  folder instead, or better, use Swift Package Manager.
+- **Position**: `distanceFromEdge` is measured from the safe area. A large `cPositionFromEdge` used to get below
+  the status bar can be made smaller.
+</details>
+
+## Contributing
+
+Issues and pull requests are welcome. Run the tests with `swift test` (macOS, the queue) or
+`xcodebuild test -scheme PVShow-Message -destination 'platform=iOS Simulator,name=iPhone 17'` (everything).
+The example project is generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen) from `Example/project.yml`.
+The README images are rendered with SwiftUI and the real message view by
+[`tools/ReadmeImages`](tools/ReadmeImages/ReadmeImages.swift), see the comment at its top.
+See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
 ## License
 
-PVShow Message is available under the [MIT license](LICENSE).
+[MIT](LICENSE), © 2015–2026 Patrik Vaberer.
 
 ## Author
 
-Patrik Vaberer · [LinkedIn](https://www.linkedin.com/in/vaberer) · [GitHub](https://github.com/Vaberer)
-
-Version 2.0 was modernized with the help of [Claude Code](https://claude.com/claude-code).
+Made by [Patrik Vaberer](https://www.linkedin.com/in/vaberer). Version 2.0 was modernized with
+[Claude Code](https://claude.com/claude-code).

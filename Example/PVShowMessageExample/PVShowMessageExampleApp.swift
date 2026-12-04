@@ -3,6 +3,10 @@ import SwiftUI
 
 @main
 struct PVShowMessageExampleApp: App {
+    init() {
+        ReadmeImages.renderIfRequested()
+    }
+
     @State private var tab = ProcessInfo.processInfo.arguments.contains("-uikit") ? 1 : 0
 
     var body: some Scene {

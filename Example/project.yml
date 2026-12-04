@@ -22,7 +22,9 @@ targets:
   PVShowMessageExample:
     type: application
     platform: iOS
-    sources: [PVShowMessageExample]
+    sources:
+      - PVShowMessageExample
+      - path: ../tools/ReadmeImages
     dependencies:
       - package: PVShowMessage
         product: PVShow_Message
